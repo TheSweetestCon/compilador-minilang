@@ -1,16 +1,15 @@
-/**
- * erros.c
- * ---------------------------------------------------------------------------
- * Módulo de tratamento de erros do compilador MiniLang.
- *
- * Três categorias de erros (espelhando as classes Java do enunciado):
- *   - Léxico    : caractere/sequência inválida no fonte.
- *   - Sintático : estrutura gramatical incorreta.
- *   - Semântico : uso incorreto de tipos, variáveis não declaradas, etc.
- *
- * Além disso, avisos (warnings) não interrompem a compilação.
- * ---------------------------------------------------------------------------
- */
+/*
+erros.c
+------------------------
+Módulo de tratamento de erros do compilador
+------------------------
+Três categorias de erros:
+- Léxico: caractere/sequência inválida no fonte
+- Sintático: estrutura gramatical incorreta
+- Semântico: uso incorreto de tipos, variáveis não declaradas, etc.
+------------------------
+Também, avisos não interrompem a compilação
+*/
 
 #include "compilador.h"
 #include <stdarg.h>

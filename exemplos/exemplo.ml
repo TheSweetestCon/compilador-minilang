@@ -1,12 +1,12 @@
 // Exemplo completo da linguagem MiniLang
-// Demonstra todos os recursos disponíveis:
-//   - Declarações de variáveis (int e string)
-//   - Leitura e escrita
-//   - Atribuição com ':='  (estilo PL/SQL)
-//   - Blocos com '{'  e  '}'  (como Java/C)
-//   - Condicionais (se/entao/senao)
-//   - Laço (enquanto/faca)
-//   - Operadores aritméticos, relacionais e lógicos
+// Demonstra todos os recursos:
+//- Declarações de variáveis (int e string)
+//- Leitura e escrita
+//- Atribuição com ':='
+//- Blocos com '{'  e  '}'
+//- Condicionais (se/entao/senao)
+//- Laço (enquanto/faca)
+//- Operadores aritméticos, relacionais e lógicos
 
 programa ExemploCompleto
 

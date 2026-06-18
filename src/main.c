@@ -2,99 +2,99 @@
 #include <string.h>
 
 /*
-  main.c
-  Compilador MiniLang para Java.
- 
-  Uso:
-    ./compilador <arquivo.ml>
- 
-  Fluxo:
-    1. Inicializa contexto do compilador
-    2. Análise Léxica (integrada ao sintático via proximoToken)
-    3. Análise Sintática bottom-up (chama o semântico internamente)
-    4. Verificação Semântica (tabela de símbolos + pilha semântica)
-    5. Geração de código Java
-    6. Relatório final
-  ---------------------------------------------------------------------------
-  gramatica:
+main.c
+Compilador MiniLang para Java
+------------------------
+Rodar no terminal:
+  ./compilador <arquivo.ml>
+------------------------
+Fluxo:
+1. Inicializa contexto do compilador
+2. Análise Léxica (integrada ao sintático via proximoToken)
+3. Análise Sintática bottom-up (chama o semântico internamente)
+4. Verificação Semântica (tabela de símbolos + pilha semântica)
+5. Geração de código Java
+6. Relatório final
+------------------------
+gramatica:
 
-    <PROGRAMA>   ::= 'programa' <ID> <BLOCO>
+<PROGRAMA>   ::= 'programa' <ID> <BLOCO>
 
-    <BLOCO>      ::= '{' <DECLS> <CMDS> '}'
+<BLOCO>      ::= '{' <DECLS> <CMDS> '}'
 
-    <DECLS>      ::= <DECL> <DECLS>
-    <DECLS>      ::= ε
+<DECLS>      ::= <DECL> <DECLS>
+<DECLS>      ::= ε
 
-    <DECL>       ::= 'var' <TIPO> <ID> ';'
-    <DECL>       ::= 'var' <TIPO> <ID> ':=' <EXPR> ';'
+<DECL>       ::= 'var' <TIPO> <ID> ';'
+<DECL>       ::= 'var' <TIPO> <ID> ':=' <EXPR> ';'
 
-    <TIPO>       ::= 'int'
-    <TIPO>       ::= 'string'
+<TIPO>       ::= 'int'
+<TIPO>       ::= 'string'
 
-    <CMDS>       ::= <CMD> <CMDS>
-    <CMDS>       ::= ε
+<CMDS>       ::= <CMD> <CMDS>
+<CMDS>       ::= ε
 
-    <CMD>        ::= <CMD_ATRIBUICAO>
-    <CMD>        ::= <CMD_LEIA>
-    <CMD>        ::= <CMD_ESCREVA>
-    <CMD>        ::= <CMD_SE>
-    <CMD>        ::= <CMD_ENQUANTO>
-    <CMD>        ::= <CMD_RETORNE>
+<CMD>        ::= <CMD_ATRIBUICAO>
+<CMD>        ::= <CMD_LEIA>
+<CMD>        ::= <CMD_ESCREVA>
+<CMD>        ::= <CMD_SE>
+<CMD>        ::= <CMD_ENQUANTO>
+<CMD>        ::= <CMD_RETORNE>
 
-    <CMD_ATRIBUICAO> ::= <VARIAVEL> ':=' <EXPR> ';'
+<CMD_ATRIBUICAO> ::= <VARIAVEL> ':=' <EXPR> ';'
 
-    <VARIAVEL>   ::= <ID>
+<VARIAVEL>   ::= <ID>
 
-    <CMD_LEIA>   ::= 'leia' '(' <VARIAVEL> ')' ';'
+<CMD_LEIA>   ::= 'leia' '(' <VARIAVEL> ')' ';'
 
-    <CMD_ESCREVA> ::= 'escreva' '(' <EXPR> ')' ';'
+<CMD_ESCREVA> ::= 'escreva' '(' <EXPR> ')' ';'
 
-    <CMD_SE>     ::= 'se' '(' <EXPR> ')' 'entao' <BLOCO>
-    <CMD_SE>     ::= 'se' '(' <EXPR> ')' 'entao' <BLOCO> 'senao' <BLOCO>
+<CMD_SE>     ::= 'se' '(' <EXPR> ')' 'entao' <BLOCO>
+<CMD_SE>     ::= 'se' '(' <EXPR> ')' 'entao' <BLOCO> 'senao' <BLOCO>
 
-    <CMD_ENQUANTO> ::= 'enquanto' '(' <EXPR> ')' 'faca' <BLOCO>
+<CMD_ENQUANTO> ::= 'enquanto' '(' <EXPR> ')' 'faca' <BLOCO>
 
-    <CMD_RETORNE> ::= 'retorne' <EXPR> ';'
+<CMD_RETORNE> ::= 'retorne' <EXPR> ';'
 
-    <EXPR>       ::= <EXPR> '||' <TERMO_E>
-    <EXPR>       ::= <TERMO_E>
+<EXPR>       ::= <EXPR> '||' <TERMO_E>
+<EXPR>       ::= <TERMO_E>
 
-    <TERMO_E>    ::= <TERMO_E> '&&' <RELAC>
-    <TERMO_E>    ::= <RELAC>
+<TERMO_E>    ::= <TERMO_E> '&&' <RELAC>
+<TERMO_E>    ::= <RELAC>
 
-    <RELAC>      ::= <ARIT> <OPREL> <ARIT>
-    <RELAC>      ::= <ARIT>
+<RELAC>      ::= <ARIT> <OPREL> <ARIT>
+<RELAC>      ::= <ARIT>
 
-    <OPREL>      ::= '=='
-    <OPREL>      ::= '!='
-    <OPREL>      ::= '<'
-    <OPREL>      ::= '>'
-    <OPREL>      ::= '<='
-    <OPREL>      ::= '>='
+<OPREL>      ::= '=='
+<OPREL>      ::= '!='
+<OPREL>      ::= '<'
+<OPREL>      ::= '>'
+<OPREL>      ::= '<='
+<OPREL>      ::= '>='
 
-    <ARIT>       ::= <ARIT> '+' <TERMO>
-    <ARIT>       ::= <ARIT> '-' <TERMO>
-    <ARIT>       ::= <TERMO>
+<ARIT>       ::= <ARIT> '+' <TERMO>
+<ARIT>       ::= <ARIT> '-' <TERMO>
+<ARIT>       ::= <TERMO>
 
-    <TERMO>      ::= <TERMO> '*' <FATOR>
-    <TERMO>      ::= <TERMO> '/' <FATOR>
-    <TERMO>      ::= <TERMO> '%' <FATOR>
-    <TERMO>      ::= <FATOR>
+<TERMO>      ::= <TERMO> '*' <FATOR>
+<TERMO>      ::= <TERMO> '/' <FATOR>
+<TERMO>      ::= <TERMO> '%' <FATOR>
+<TERMO>      ::= <FATOR>
 
-    <FATOR>      ::= <VARIAVEL>
-    <FATOR>      ::= <NUM_INT>
-    <FATOR>      ::= <LIT_STR>
-    <FATOR>      ::= 'verdadeiro'
-    <FATOR>      ::= 'falso'
-    <FATOR>      ::= '(' <EXPR> ')'
-    <FATOR>      ::= '!' <FATOR>
+<FATOR>      ::= <VARIAVEL>
+<FATOR>      ::= <NUM_INT>
+<FATOR>      ::= <LIT_STR>
+<FATOR>      ::= 'verdadeiro'
+<FATOR>      ::= 'falso'
+<FATOR>      ::= '(' <EXPR> ')'
+<FATOR>      ::= '!' <FATOR>
 
-    <ID>         ::= [a-zA-Z_][a-zA-Z0-9_]*
+<ID>         ::= [a-zA-Z_][a-zA-Z0-9_]*
 
-    <NUM_INT>    ::= [0-9]+
+<NUM_INT>    ::= [0-9]+
 
-    <LIT_STR>    ::= '"' [^"\n]* '"'
- */
+<LIT_STR>    ::= '"' [^"\n]* '"'
+*/
 
 //Extrai o nome do programa do caminho do arquivo (sem extensão)
 static void extraiNomeBase(const char *caminho, char *base, int maxLen) {

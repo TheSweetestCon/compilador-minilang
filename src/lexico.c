@@ -1,36 +1,33 @@
-/**
- * lexico.c
- * ---------------------------------------------------------------------------
- * Analisador LÉXICO do compilador MiniLang.
- *
- * Responsável por:
- *   1. Ler caracteres do arquivo-fonte.
- *   2. Ignorar espaços, tabulações, newlines e comentários (//).
- *   3. Reconhecer e devolver o próximo Token ao analisador sintático.
- *
- * Autômato implementado como máquina de estados explícita (switch/case).
- * Cada chamada a proximoToken() consome exatamente um lexema da entrada.
- *
- * FIRST e FOLLOW (usados pelo sintático — documentados aqui como referência)
- * --------------------------------------------------------------------------
- * FIRST(programa)  = { programa }
- * FIRST(decl)      = { var }
- * FIRST(cmd)       = { ID, leia, escreva, se, enquanto, retorne }
- * FIRST(bloco)     = { { }
- * FIRST(expr)      = { ID, NUM_INT, LIT_STR, verdadeiro, falso, (, ! }
- * FIRST(fator)     = { ID, NUM_INT, LIT_STR, verdadeiro, falso, ( }
- *
- * FOLLOW(programa) = { $ }
- * FOLLOW(decls)    = { FIRST(cmd) ∪ { } }
- * FOLLOW(cmds)     = { } }
- * FOLLOW(expr)     = { ;, ), entao, faca }
- * ---------------------------------------------------------------------------
- */
+/*
+lexico.c
+------------------------
+Analisador LÉXICO
+------------------------
+Responsável por:
+1. Ler caracteres do arquivo-fonte
+2. Ignorar espaços, tabulações, novas linhas e comentários (//)
+3. Reconhecer e devolver o próximo Token ao analisador sintático
+------------------------
+Autômato implementado como máquina de estados explícita (switch/case). Cada chamada a proximoToken() consome exatamente um lexema da entrada
+
+FIRST e FOLLOW
+------------------------
+FIRST(programa)  = { programa }
+FIRST(decl)      = { var }
+FIRST(cmd)       = { ID, leia, escreva, se, enquanto, retorne }
+FIRST(bloco)     = { { }
+FIRST(expr)      = { ID, NUM_INT, LIT_STR, verdadeiro, falso, (, ! }
+FIRST(fator)     = { ID, NUM_INT, LIT_STR, verdadeiro, falso, ( }
+
+FOLLOW(programa) = { $ }
+FOLLOW(decls)    = { FIRST(cmd) ∪ { } }
+FOLLOW(cmds)     = { } }
+FOLLOW(expr)     = { ;, ), entao, faca }
+*/
 
 #include "compilador.h"
 
 //Tabela de palavras reservadas
-
 typedef struct {
     const char *palavra;
     TipoToken   token;

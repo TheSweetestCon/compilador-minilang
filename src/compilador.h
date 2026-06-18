@@ -1,22 +1,21 @@
-/**
- * compilador.h
- * ---------------------------------------------------------------------------
- * Cabeçalho principal do compilador MiniLang -> Java.
- *
- * MiniLang é uma linguagem imperativa simples com:
- *   - Tipos: int, string
- *   - Comandos: var (decl), leia, escreva, se/senao, enquanto
- *   - Atribuição: :=  (estilo PL/SQL)
- *   - Blocos delimitados por { }  (como Java/C — sem inicio/fim)
- *   - Expressões aritméticas e relacionais
- *
- * Estrutura do compilador:
- *   Léxico  -> Tokens
- *   Sintático (bottom-up LR(1) via tabela)
- *   Semântico (pilha semântica + tabela de símbolos)
- *   Geração de código -> Java
- * ---------------------------------------------------------------------------
- */
+/*
+compilador.h
+------------------------
+Cabeçalho principal do compilador
+------------------------
+A linguagem criada foi o MiniLang, que é uma linguagem imperativa simples com:
+- Tipos: int, string
+- Comandos: var (decl), leia, escreva, se/senao, enquanto
+- Atribuição: :=
+- Blocos delimitados por { }  (como Java/C)
+- Expressões aritméticas e relacionais
+------------------------
+Estrutura do compilador:
+Léxico -> Tokens
+Sintático (Top-down com lookahed LL(1))
+Semântico (pilha semântica + tabela de símbolos)
+Geração de código -> Java
+*/
 
 #ifndef COMPILADOR_H
 #define COMPILADOR_H
@@ -31,13 +30,13 @@
 #define MAX_PILHA       512   //profundidade máxima da pilha sintática
 #define MAX_CODIGO     8192   //buffer do código Java gerado
 
-/* =========================================================================
- * TOKENS  (análise léxica)
- * =========================================================================
- * Convenção: palavras-reservadas têm valor < 100,
- *            operadores/pontuação de 100 a 199,
- *            terminais genéricos de 200 em diante.
- * ========================================================================= */
+/*
+TOKENS  (análise léxica)
+------------------------
+palavras-reservadas têm valor < 100,
+operadores/pontuação de 100 a 199,
+terminais genéricos de 200 em diante.
+*/
 
 typedef enum {
     //Palavras reservadas

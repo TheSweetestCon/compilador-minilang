@@ -1,15 +1,13 @@
-/**
- * gerador.c
- * ---------------------------------------------------------------------------
- * Geração de código Java a partir das ações semânticas do compilador MiniLang.
- *
- * O código Java é construído incrementalmente num buffer de texto (c->codigoJava)
- * durante o parsing. Ao final, o buffer é gravado em um arquivo .java.
- *
- * Design:
- *   - emiteJava()  : printf-like para escrever no buffer interno.
- *   - salvaJava()  : grava o buffer em <nomeClasse>.java.
- * ---------------------------------------------------------------------------
+/*
+gerador.c
+------------------------
+Geração de código Java a partir das ações semânticas do compilador
+------------------------
+O código Java é construído incrementalmente num buffer de texto (c->codigoJava) durante o parsing. No final, o buffer é gravado em um arquivo .java
+------------------------
+Design:
+- emiteJava(): printf-like para escrever no buffer interno
+- salvaJava(): grava o buffer em <nomeClasse>.java
  */
 
 #include "compilador.h"

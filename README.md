@@ -1,9 +1,8 @@
 # Configurando C no VS Code (Windows)
 
-Guia passo a passo para compilar e executar o **Compilador MiniLang** (e qualquer
-projeto em C) no VS Code, no Windows.
+Guia passo a passo para compilar e executar o **Compilador MiniLang** no VS Code (Windows).
 
-A ideia geral: instalar o compilador GCC + `make` através do **MSYS2**, instalar
+Resumo: instalar o compilador GCC + `make` através do **MSYS2**, instalar
 o VS Code com a extensão de C/C++, e configurar o terminal integrado para usar o
 bash do MSYS2 (assim os comandos `make` e `./compilador` funcionam exatamente
 como nos exemplos deste projeto).
@@ -65,7 +64,7 @@ gdb --version
 ```
 
 Se os três comandos mostrarem uma versão (sem erro de "comando não
-encontrado"), está tudo certo.
+encontrado"), funcionou.
 
 ---
 
@@ -88,7 +87,7 @@ encontrado"), está tudo certo.
 ## Passo 6 — Abrir o projeto
 
 1. **Arquivo → Abrir Pasta...**
-2. Selecione a pasta `compilador` (a que contém `src/`, `exemplos/` e o
+2. Selecione a pasta que está o projeto do compilador (a que contém `src/`, `exemplos/` e o
    `Makefile`).
 
 ---
@@ -189,47 +188,12 @@ diretamente na aba **Problems** do VS Code (com links para a linha exata).
 
 ---
 
-## Passo 10 (opcional) — Depurar com breakpoints (`F5`)
-
-1. Garanta que o `gdb` foi instalado (Passo 1).
-2. Crie o arquivo `.vscode/launch.json`:
-
-   ```json
-   {
-     "version": "0.2.0",
-     "configurations": [
-       {
-         "name": "Depurar Compilador",
-         "type": "cppdbg",
-         "request": "launch",
-         "program": "${workspaceFolder}/compilador.exe",
-         "args": ["exemplos/fatorial.ml"],
-         "stopAtEntry": false,
-         "cwd": "${workspaceFolder}",
-         "environment": [],
-         "externalConsole": false,
-         "MIMode": "gdb",
-         "miDebuggerPath": "C:\\msys64\\mingw64\\bin\\gdb.exe",
-         "preLaunchTask": "make debug"
-       }
-     ]
-   }
-   ```
-
-3. Coloque um *breakpoint* clicando à esquerda do número da linha (por
-   exemplo, em `lexico.c`, na função `proximoToken`).
-4. Pressione `F5`. A execução vai parar no breakpoint, e você pode inspecionar
-   variáveis (`c->tokenAtual`, `c->pilhaSem`, etc.) no painel **Variables**.
-
----
-
 ## Problemas comuns
 
 | Problema | Causa provável | Solução |
 |---|---|---|
 | `'gcc' não é reconhecido como um comando` | PATH não atualizado | Abra um **novo** terminal/janela do VS Code após o Passo 2 |
 | `make: *** No rule to make target` | Terminal não está na pasta do projeto | `cd` até a pasta que contém o `Makefile` |
-| Caracteres acentuados aparecem como `Ã©`, `Ã£` etc. | Codificação do terminal | No bash do MSYS2 isso normalmente não ocorre; se usar PowerShell, rode `chcp 65001` antes |
 | `./compilador: Permission denied` | Raro no MSYS2, mas pode ocorrer | Rode `chmod +x compilador.exe` |
 | Erros de cor `\033[1;31m` aparecem como texto bruto | Terminal sem suporte ANSI | Use o terminal MSYS2 (bash) configurado no Passo 7, ou o terminal padrão do Windows 11 |
 

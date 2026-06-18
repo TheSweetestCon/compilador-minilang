@@ -1,17 +1,13 @@
-/**
- * semantico.c
- * ---------------------------------------------------------------------------
- * Analisador SEMÂNTICO do compilador MiniLang.
- *
- * Responsabilidades:
- *   1. Tabela de Símbolos  — declaração, busca e controle de escopos.
- *   2. Verificação de Tipos — compatibilidade em atribuições e operações.
- *   3. Pilha Semântica     — armazena código intermediário e tipos durante
- *                            as reduções do sintático (espelha a estrutura
- *                            Java PilhaSemantica / NodoPilhaSemantica do
- *                            enunciado).
- * ---------------------------------------------------------------------------
- */
+/*
+semantico.c
+------------------------
+Analisador SEMÂNTICO
+------------------------
+Responsabilidades:
+1. Tabela de Símbolos   — declaração, busca e controle de escopos
+2. Verificação de Tipos — compatibilidade em atribuições e operações
+3. Pilha Semântica      — armazena código intermediário e tipos durante as reduções do sintático
+*/
 
 #include "compilador.h"
 #include <stdlib.h>
@@ -23,7 +19,7 @@ void inicializaTabela(Compilador *c) {
     memset(c->tabSimb.entradas, 0, sizeof(c->tabSimb.entradas));
 }
 
-//Insere uma variável na tabela de símbolos no escopo atual e retorna 1 em caso de sucesso, 0 se já foi declarada no mesmo escopo.
+//Insere uma variável na tabela de símbolos no escopo atual e retorna 1 em caso de sucesso, 0 se já foi declarada no mesmo escopo
 int declaraVariavel(Compilador *c, const char *nome, TipoSemantico tipo) {
     TabelaSimbolos *tab = &c->tabSimb;
 

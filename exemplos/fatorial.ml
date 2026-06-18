@@ -1,9 +1,5 @@
-// Exemplo: Cálculo de fatorial com MiniLang
+// Exemplo: Cálculo de fatorial
 // Demonstra laço e acumulador
-//
-// Mudanças de sintaxe:
-//   - Atribuição: ':='  (estilo PL/SQL)
-//   - Blocos:     '{'  e  '}'  (como Java/C)
 
 programa Fatorial
 

@@ -1,4 +1,4 @@
-# Makefile — Compilador MiniLang
+# Makefile do Compilador
 # Uso:
 #   make          -> compila o compilador
 #   make run      -> compila e testa com o exemplo

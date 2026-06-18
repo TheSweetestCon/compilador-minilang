@@ -1,72 +1,66 @@
-/**
- * sintatico.c
- * ---------------------------------------------------------------------------
- * Analisador SINTÁTICO do compilador MiniLang — método BOTTOM-UP (LR).
- *
- * Gramática MiniLang (forma BNF):
- * ---------------------------------------------------------------------------
- *  (0)  S'        -> programa
- *  (1)  programa  -> 'programa' ID bloco
- *  (2)  bloco     -> '{' decls cmds '}' 
- *  (3)  decls     -> decl decls
- *  (4)  decls     -> ε
- *  (5)  decl      -> 'var' tipo ID ';'
- *  (6)  decl      -> 'var' tipo ID ':=' expr ';' 
- *  (7)  tipo      -> 'int'
- *  (8)  tipo      -> 'string'
- *  (9)  cmds      -> cmd cmds
- *  (10) cmds      -> ε
- *  (11) cmd       -> ID ':=' expr ';'    
- *  (12) cmd       -> 'leia' '(' ID ')' ';'
- *  (13) cmd       -> 'escreva' '(' expr ')' ';'
- *  (14) cmd       -> 'se' '(' expr ')' 'entao' bloco
- *  (15) cmd       -> 'se' '(' expr ')' 'entao' bloco 'senao' bloco
- *  (16) cmd       -> 'enquanto' '(' expr ')' 'faca' bloco
- *  (17) cmd       -> 'retorne' expr ';'
- *  (18) expr      -> expr '||' termo_e
- *  (19) expr      -> termo_e
- *  (20) termo_e   -> termo_e '&&' relac
- *  (21) termo_e   -> relac
- *  (22) relac     -> arit oprel arit
- *  (23) relac     -> arit
- *  (24) oprel     -> '==' | '!=' | '<' | '>' | '<=' | '>='
- *  (25) arit      -> arit '+' termo
- *  (26) arit      -> arit '-' termo
- *  (27) arit      -> termo
- *  (28) termo     -> termo '*' fator
- *  (29) termo     -> termo '/' fator
- *  (30) termo     -> termo '%' fator
- *  (31) termo     -> fator
- *  (32) fator     -> ID
- *  (33) fator     -> NUM_INT
- *  (34) fator     -> LIT_STR
- *  (35) fator     -> 'verdadeiro'
- *  (36) fator     -> 'falso'
- *  (37) fator     -> '(' expr ')'
- *  (38) fator     -> '!' fator
- *
- * ---------------------------------------------------------------------------
- * FIRST e FOLLOW dos não-terminais mais relevantes
- * ---------------------------------------------------------------------------
- * FIRST(expr)    = { ID, NUM_INT, LIT_STR, verdadeiro, falso, (, ! }
- * FIRST(cmd)     = { ID, leia, escreva, se, enquanto, retorne }
- * FIRST(decl)    = { var }
- * FIRST(tipo)    = { int, string }
- * FIRST(bloco)   = { { }
- *
- * FOLLOW(expr)   = { ), ;, entao, faca, EOF }
- * FOLLOW(cmd)    = FIRST(cmd) ∪ { } }
- * FOLLOW(decls)  = FIRST(cmd) ∪ { } }
- * FOLLOW(bloco)  = FOLLOW(cmd) ∪ { senao }
- * ---------------------------------------------------------------------------
- * IMPLEMENTAÇÃO:
- *   Parser bottom-up via recursão descendente com lookahead (equivalente
- *   prático a LR(1) para esta gramática após eliminação de recursão à
- *   esquerda nas expressões via precedência de operadores).
- *   A hierarquia de chamadas expr > termo_e > relac > arit > termo > fator
- *   implementa as reduções da pilha LR de baixo para cima.
- * ---------------------------------------------------------------------------
- */
+/*
+sintatico.c
+------------------------
+Analisador SINTÁTICO
+------------------------
+Gramática:
+
+(0)  S'        -> programa
+(1)  programa  -> 'programa' ID bloco
+(2)  bloco     -> '{' decls cmds '}' 
+(3)  decls     -> decl decls
+(4)  decls     -> ε
+(5)  decl      -> 'var' tipo ID ';'
+(6)  decl      -> 'var' tipo ID ':=' expr ';' 
+(7)  tipo      -> 'int'
+(8)  tipo      -> 'string'
+(9)  cmds      -> cmd cmds
+(10) cmds      -> ε
+(11) cmd       -> ID ':=' expr ';'    
+(12) cmd       -> 'leia' '(' ID ')' ';'
+(13) cmd       -> 'escreva' '(' expr ')' ';'
+(14) cmd       -> 'se' '(' expr ')' 'entao' bloco
+(15) cmd       -> 'se' '(' expr ')' 'entao' bloco 'senao' bloco
+(16) cmd       -> 'enquanto' '(' expr ')' 'faca' bloco
+(17) cmd       -> 'retorne' expr ';'
+(18) expr      -> expr '||' termo_e
+(19) expr      -> termo_e
+(20) termo_e   -> termo_e '&&' relac
+(21) termo_e   -> relac
+(22) relac     -> arit oprel arit
+(23) relac     -> arit
+(24) oprel     -> '==' | '!=' | '<' | '>' | '<=' | '>='
+(25) arit      -> arit '+' termo
+(26) arit      -> arit '-' termo
+(27) arit      -> termo
+(28) termo     -> termo '*' fator
+(29) termo     -> termo '/' fator
+(30) termo     -> termo '%' fator
+(31) termo     -> fator
+(32) fator     -> ID
+(33) fator     -> NUM_INT
+(34) fator     -> LIT_STR
+(35) fator     -> 'verdadeiro'
+(36) fator     -> 'falso'
+(37) fator     -> '(' expr ')'
+(38) fator     -> '!' fator
+------------------------
+FIRST e FOLLOW dos não-terminais mais relevantes
+------------------------
+FIRST(expr)    = { ID, NUM_INT, LIT_STR, verdadeiro, falso, (, ! }
+FIRST(cmd)     = { ID, leia, escreva, se, enquanto, retorne }
+FIRST(decl)    = { var }
+FIRST(tipo)    = { int, string }
+FIRST(bloco)   = { { }
+FOLLOW(expr)   = { ), ;, entao, faca, EOF }
+FOLLOW(cmd)    = FIRST(cmd) ∪ { } }
+FOLLOW(decls)  = FIRST(cmd) ∪ { } }
+FOLLOW(bloco)  = FOLLOW(cmd) ∪ { senao }
+------------------------
+IMPLEMENTAÇÃO:
+- Parser Top-Down (Descendente Recursivo) com lookahead LL(1). Utiliza uma pilha semântica explícita global para simular a construção da AST de baixo para cima (como num parser LR).
+- A hierarquia de chamadas expr > termo_e > relac > arit > termo > fator implementa as reduções da pilha LR de baixo para cima.
+*/
 
 #include "compilador.h"
 #include <stdarg.h>
@@ -104,7 +98,6 @@ static void espera(Compilador *c, TipoToken esperado, const char *contexto) {
 }
 
 //2. Protótipos internos
-
 static void parseBloco(Compilador *c);
 static void parseDecls(Compilador *c);
 static void parseDecl(Compilador *c);
