@@ -1,3 +1,6 @@
+# Alunos
+Matheus Haag e João Oliveira
+
 # Configurando C no VS Code (Windows)
 
 Guia passo a passo para compilar e executar o **Compilador MiniLang** no VS Code (Windows).
