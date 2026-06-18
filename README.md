@@ -194,7 +194,6 @@ diretamente na aba **Problems** do VS Code (com links para a linha exata).
 |---|---|---|
 | `'gcc' não é reconhecido como um comando` | PATH não atualizado | Abra um **novo** terminal/janela do VS Code após o Passo 2 |
 | `make: *** No rule to make target` | Terminal não está na pasta do projeto | `cd` até a pasta que contém o `Makefile` |
-| `./compilador: Permission denied` | Raro no MSYS2, mas pode ocorrer | Rode `chmod +x compilador.exe` |
 | Erros de cor `\033[1;31m` aparecem como texto bruto | Terminal sem suporte ANSI | Use o terminal MSYS2 (bash) configurado no Passo 7, ou o terminal padrão do Windows 11 |
 
 ---
